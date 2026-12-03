@@ -82,10 +82,12 @@ export function Tape({
               </p>
             </div>
 
-            <div className="mt-3 flex items-baseline justify-between text-sm">
-              <span className="text-ink-2">Monthly debt payments</span>
-              <span className="figures pr-7">{figure(result.totalMonthlyDebt)}</span>
-            </div>
+            {(result.totalMonthlyDebt > 0 || role === "underwriter") && (
+              <div className="mt-3 flex items-baseline justify-between text-sm">
+                <span className="text-ink-2">Monthly debt payments</span>
+                <span className="figures pr-7">{figure(result.totalMonthlyDebt)}</span>
+              </div>
+            )}
 
             {role === "underwriter" && <UnderwriterLines result={result} />}
           </>

@@ -418,7 +418,7 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
           >
             <ol className="space-y-4">
               {draft.variableIncome.map((row, i) => (
-                <li key={i} className="grid grid-cols-2 items-start gap-3 sm:grid-cols-[1.1fr_1fr_1fr_auto]" aria-label={`History ${i + 1}`}>
+                <li key={i} className="grid grid-cols-[1fr_1fr_auto] items-start gap-3 sm:grid-cols-[1.1fr_1fr_1fr_auto]" aria-label={`History ${i + 1}`}>
                   <Field label="Type" path={`variableIncome.${i}.type`} error={errorFor(`variableIncome.${i}.type`)} className="col-span-2 sm:col-span-1">
                     <select
                       className="field"
@@ -453,7 +453,11 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
                       {...fieldProps(`variableIncome.${i}.recentYear`)}
                     />
                   </Field>
-                  <RemoveButton label={`Remove history ${i + 1}`} onClick={() => change((d) => ({ ...d, variableIncome: d.variableIncome.filter((_, j) => j !== i) }))} />
+                  <RemoveButton
+                    label={`Remove history ${i + 1}`}
+                    className="col-start-3 row-start-1 sm:col-start-auto sm:row-start-auto"
+                    onClick={() => change((d) => ({ ...d, variableIncome: d.variableIncome.filter((_, j) => j !== i) }))}
+                  />
                 </li>
               ))}
             </ol>
@@ -585,14 +589,14 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
   );
 }
 
-function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+function RemoveButton({ label, onClick, className = "" }: { label: string; onClick: () => void; className?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="mt-5 inline-flex size-10 items-center justify-center rounded-md text-ink-3 hover:bg-ribbon-wash hover:text-ribbon"
+      className={`mt-5 inline-flex size-10 items-center justify-center rounded-md text-ink-3 hover:bg-ribbon-wash hover:text-ribbon ${className}`}
     >
       <Trash2 aria-hidden className="size-4" />
     </button>
