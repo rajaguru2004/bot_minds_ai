@@ -1,0 +1,64 @@
+{
+  "lines": [
+    {
+      "text": "SYNTHETIC SAMPLE  not a real document",
+      "confidence": 0.979
+    },
+    {
+      "text": "Example Employer Pvt Ltd",
+      "confidence": 0.987
+    },
+    {
+      "text": "Salary slip",
+      "confidence": 1.0
+    },
+    {
+      "text": "Employee Name: Priya Raman.",
+      "confidence": 0.976
+    },
+    {
+      "text": "Pay Period: September 2026",
+      "confidence": 0.999
+    },
+    {
+      "text": "Pay Frequency: Monthly",
+      "confidence": 0.997
+    },
+    {
+      "text": "Gross Pay: 85,000.00",
+      "confidence": 0.982
+    },
+    {
+      "text": "YTD Gross (FY 2026-27): 4,20,000.00",
+      "confidence": 0.978
+    },
+    {
+      "text": "Pay Periods Completed: 6",
+      "confidence": 0.999
+    },
+    {
+      "text": "Earnings Amount Deductions Amount",
+      "confidence": 1.0
+    },
+    {
+      "text": "Basic Salary 42,500.00 Provident Fund (EPF) 5,100.00",
+      "confidence": 0.963
+    },
+    {
+      "text": "House Rent Allowance 21,250.00 Professional Tax 200.00",
+      "confidence": 0.99
+    },
+    {
+      "text": "Special Allowance 21,250.00 Income Tax (TDS) 6,500.00",
+      "confidence": 0.972
+    },
+    {
+      "text": "Total Earnings 85,000.00 Total Deductions 11,800.00",
+      "confidence": 0.986
+    },
+    {
+      "text": "Net Pay: 73,200.00",
+      "confidence": 1.0
+    }
+  ]
+}

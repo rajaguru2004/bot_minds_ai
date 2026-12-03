@@ -1,0 +1,10 @@
+# OCR service dependencies (Python 3.11; paddlepaddle has no wheels for newer Pythons yet).
+# Install: uv venv --python 3.11 && uv pip install -r requirements.txt
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+paddlepaddle==3.3.1
+paddleocr==2.10.0
+pypdfium2==5.15.2
+# paddle imports setuptools at startup but does not declare it.
+setuptools==84.2.1

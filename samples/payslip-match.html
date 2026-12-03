@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  Synthetic Indian monthly payslip used to demo and test the payslip reader.
+  Fictional employer and employee; every number is made up and internally consistent:
+    Gross 85,000 × 6 pay periods (April to September of FY 2026-27) = YTD Gross 5,10,000, so the YTD check says MATCH.
+  payslip-mismatch.html is generated from this file by make-pdfs.sh (only YTD Gross changes, to 4,20,000).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payslip September 2026 (synthetic sample)</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif; font-size: 15px; color: #111; }
+  .banner { border: 2px solid #b00020; color: #b00020; font-weight: bold; text-align: center; padding: 8px; }
+  h1 { font-size: 22px; margin: 18px 0 2px; }
+  .muted { color: #444; margin: 0 0 18px; }
+  .fields p { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+  th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+  td.amount, th.amount { text-align: right; }
+  .net { font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+  <div class="banner">SYNTHETIC SAMPLE — not a real document</div>
+
+  <h1>Example Employer Pvt Ltd</h1>
+  <p class="muted">Salary slip</p>
+
+  <div class="fields">
+    <p>Employee Name: Priya Raman</p>
+    <p>Pay Period: September 2026</p>
+    <p>Pay Frequency: Monthly</p>
+    <p>Gross Pay: ₹85,000.00</p>
+    <p>YTD Gross (FY 2026-27): ₹5,10,000.00</p>
+    <p>Pay Periods Completed: 6</p>
+  </div>
+
+  <table>
+    <tr><th>Earnings</th><th class="amount">Amount</th><th>Deductions</th><th class="amount">Amount</th></tr>
+    <tr><td>Basic Salary</td><td class="amount">42,500.00</td><td>Provident Fund (EPF)</td><td class="amount">5,100.00</td></tr>
+    <tr><td>House Rent Allowance</td><td class="amount">21,250.00</td><td>Professional Tax</td><td class="amount">200.00</td></tr>
+    <tr><td>Special Allowance</td><td class="amount">21,250.00</td><td>Income Tax (TDS)</td><td class="amount">6,500.00</td></tr>
+    <tr><th>Total Earnings</th><th class="amount">85,000.00</th><th>Total Deductions</th><th class="amount">11,800.00</th></tr>
+  </table>
+
+  <p class="net">Net Pay: ₹73,200.00</p>
+</body>
+</html>
