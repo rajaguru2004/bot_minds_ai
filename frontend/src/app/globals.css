@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/*
+ * Calculator-tape look: a printing calculator's paper tape on a desk.
+ *   desk   = the page ground          paper  = the tape (results)
+ *   ink    = carbon print             ribbon = the red second ribbon, used only for flags
+ *   ok     = passed checks
+ */
+:root {
+  --desk: #e3e6e9;
+  --desk-raised: #eef0f2;
+  --rule: #c5cbd1;
+  --paper: #fbfaf6;
+  --paper-rule: #e4e0d5;
+  --ink: #1d1d1b;
+  --ink-2: #47463f;
+  --ink-3: #626159;
+  --ribbon: #b3261e;
+  --ribbon-wash: #f8e4e1;
+  --ok: #1d6b40;
+  --ok-wash: #e1efe6;
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-desk-raised: var(--desk-raised);
+  --color-rule: var(--rule);
+  --color-paper: var(--paper);
+  --color-paper-rule: var(--paper-rule);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ribbon: var(--ribbon);
+  --color-ribbon-wash: var(--ribbon-wash);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-mono: var(--font-figures), ui-monospace, monospace;
+}
+
+html {
+  background: var(--desk);
+  color: var(--ink);
+  scrollbar-color: var(--rule) var(--desk);
+}
+
+body {
+  background: var(--desk);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Figures, formulas and serials: tabular so columns line up to the paisa. */
+.figures {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  min-height: 2.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+  padding: 0.5rem 0.625rem;
+  color: var(--ink);
+  caret-color: var(--ink);
+  transition: border-color 150ms ease-out;
+}
+.field:hover {
+  border-color: var(--ink-3);
+}
+.field:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--ribbon);
+}
+.field::placeholder {
+  color: var(--ink-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #3a3a36;
+}
+.btn-quiet {
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: transparent;
+}
+.btn-quiet:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--desk-raised);
+}
+
+/* A form section lifts while you work inside it; the rest steps back. */
+.sheet-section {
+  border-radius: 10px;
+  padding: 1.25rem;
+  transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.sheet-section:focus-within {
+  background: var(--desk-raised);
+  box-shadow: 0 1px 2px rgb(29 29 27 / 0.05), 0 8px 20px rgb(29 29 27 / 0.07);
+}
+
+/* The tape: paper with torn, serrated top and bottom edges. */
+.tape {
+  filter: drop-shadow(0 1px 1px rgb(29 29 27 / 0.06)) drop-shadow(0 10px 22px rgb(29 29 27 / 0.1));
+}
+.tape-paper {
+  --tooth: 12px;
+  background: var(--paper);
+  padding: 1.5rem 1.25rem;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
+}
+
+/* Signature motion: a new tape line feeds in and inks, like a printing calculator. */
+@keyframes feed {
+  from {
+    transform: translateY(-6px);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.tape-entry {
+  animation: feed 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-entry {
+    animation: none;
+  }
+  .sheet-section {
+    transition: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .tape {
+    filter: none;
+  }
+  .tape-paper {
+    mask: none;
+  }
+}
