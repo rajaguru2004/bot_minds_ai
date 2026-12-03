@@ -58,9 +58,15 @@ const toNumber = (s: string) => {
   const t = s.replace(/[,\s₹]/g, "");
   return t === "" ? null : Number(t);
 };
-const toText = (x: number | null | undefined) => (x == null ? "" : String(x));
 // Keep digits, separators and a minus sign; the backend decides what is valid.
 const cleanAmount = (s: string) => s.replace(/[^\d.,-]/g, "");
+// Amounts are shown with Indian grouping once the field is left: 85000 → 85,000.
+const indianGrouping = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
+const grouped = (s: string) => {
+  const x = toNumber(s);
+  return x === null || Number.isNaN(x) ? s : indianGrouping.format(x);
+};
+const toText = (x: number | null | undefined) => (x == null ? "" : grouped(String(x)));
 
 function toPayload(d: Draft) {
   return {
@@ -111,16 +117,16 @@ function sampleDraft(occupations: string[], locations: string[]): Draft {
       employmentType: "SALARIED",
     },
     incomeItems: [
-      { type: "BASE", amount: "85000", frequency: "MONTHLY", hoursPerWeek: "" },
-      { type: "BONUS", amount: "120000", frequency: "ANNUAL", hoursPerWeek: "" },
+      { type: "BASE", amount: "85,000", frequency: "MONTHLY", hoursPerWeek: "" },
+      { type: "BONUS", amount: "1,20,000", frequency: "ANNUAL", hoursPerWeek: "" },
     ],
     variableIncome: [
-      { type: "BONUS", previousYear: "100000", recentYear: "120000" },
-      { type: "COMMISSION", previousYear: "240000", recentYear: "180000" },
+      { type: "BONUS", previousYear: "1,00,000", recentYear: "1,20,000" },
+      { type: "COMMISSION", previousYear: "2,40,000", recentYear: "1,80,000" },
     ],
     debts: [
-      { label: "Car loan EMI", monthlyPayment: "12000" },
-      { label: "Credit card", monthlyPayment: "6500" },
+      { label: "Car loan EMI", monthlyPayment: "12,000" },
+      { label: "Credit card", monthlyPayment: "6,500" },
     ],
     document: null,
   };
@@ -186,11 +192,14 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
 
   const errorFor = (path: string) => (attempted || touched.has(path) ? errors.find((e) => e.path === path)?.message : undefined);
   const touch = (path: string) => setTouched((t) => (t.has(path) ? t : new Set(t).add(path)));
-  const fieldProps = (path: string) => {
+  const fieldProps = (path: string, onLeave?: () => void) => {
     const error = errorFor(path);
     return {
       id: path,
-      onBlur: () => touch(path),
+      onBlur: () => {
+        touch(path);
+        onLeave?.();
+      },
       "aria-invalid": error ? true : undefined,
       "aria-describedby": error ? `${path}-error` : undefined,
     };
@@ -208,6 +217,10 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
     change((d) => ({ ...d, variableIncome: d.variableIncome.map((r, j) => (j === i ? { ...r, ...patch } : r)) }));
   const setDebt = (i: number, patch: Partial<DebtRow>) =>
     change((d) => ({ ...d, debts: d.debts.map((r, j) => (j === i ? { ...r, ...patch } : r)) }));
+  // On leaving an amount field, rewrite it with Indian grouping (only if that changes it).
+  const regroup = (value: string, apply: (v: string) => void) => () => {
+    if (grouped(value) !== value) apply(grouped(value));
+  };
 
   // Payslip values the user confirmed: keep them for the YTD check and fill the base salary row.
   function usePayslip(fields: PayslipFields) {
@@ -365,7 +378,7 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
                       placeholder="0"
                       value={row.amount}
                       onChange={(e) => setIncome(i, { amount: cleanAmount(e.target.value) })}
-                      {...fieldProps(`incomeItems.${i}.amount`)}
+                      {...fieldProps(`incomeItems.${i}.amount`, regroup(row.amount, (v) => setIncome(i, { amount: v })))}
                     />
                   </Field>
                   <Field label="Paid" path={`incomeItems.${i}.frequency`} error={errorFor(`incomeItems.${i}.frequency`)}>
@@ -440,7 +453,7 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
                       placeholder="0"
                       value={row.previousYear}
                       onChange={(e) => setHistory(i, { previousYear: cleanAmount(e.target.value) })}
-                      {...fieldProps(`variableIncome.${i}.previousYear`)}
+                      {...fieldProps(`variableIncome.${i}.previousYear`, regroup(row.previousYear, (v) => setHistory(i, { previousYear: v })))}
                     />
                   </Field>
                   <Field label="Most recent year (₹)" path={`variableIncome.${i}.recentYear`} error={errorFor(`variableIncome.${i}.recentYear`)}>
@@ -450,7 +463,7 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
                       placeholder="0"
                       value={row.recentYear}
                       onChange={(e) => setHistory(i, { recentYear: cleanAmount(e.target.value) })}
-                      {...fieldProps(`variableIncome.${i}.recentYear`)}
+                      {...fieldProps(`variableIncome.${i}.recentYear`, regroup(row.recentYear, (v) => setHistory(i, { recentYear: v })))}
                     />
                   </Field>
                   <RemoveButton
@@ -490,7 +503,7 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
                       placeholder="0"
                       value={row.monthlyPayment}
                       onChange={(e) => setDebt(i, { monthlyPayment: cleanAmount(e.target.value) })}
-                      {...fieldProps(`debts.${i}.monthlyPayment`)}
+                      {...fieldProps(`debts.${i}.monthlyPayment`, regroup(row.monthlyPayment, (v) => setDebt(i, { monthlyPayment: v })))}
                     />
                   </Field>
                   <RemoveButton label={`Remove debt ${i + 1}`} onClick={() => change((d) => ({ ...d, debts: d.debts.filter((_, j) => j !== i) }))} />
@@ -528,7 +541,7 @@ export function CaseWorkspace({ role, caseId }: { role: "applicant" | "underwrit
             </div>
             {saved && (
               <p role="status" className="flex items-center gap-2 text-sm text-ok">
-                <Check aria-hidden className="size-4" /> Review saved as a new snapshot.
+                <Check aria-hidden className="size-4" /> Review saved as snapshot #{detail?.history.length}.
               </p>
             )}
           </div>

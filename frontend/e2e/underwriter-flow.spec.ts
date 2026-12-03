@@ -34,7 +34,7 @@ test("applicant submits; underwriter sees the flags, changes a debt, saves and o
   await expect(tape.getByTestId("dti")).toHaveText("53.6%");
   await expect(tape.getByTestId("flags")).toContainText("above the 45% limit");
   await page.getByRole("button", { name: "Save review" }).click();
-  await expect(page.getByText("Review saved as a new snapshot.")).toBeVisible();
+  await expect(page.getByText("Review saved as snapshot #2.")).toBeVisible();
 
   // Report: status, total, observations and both snapshots in the audit trail.
   await page.getByRole("link", { name: "Open report" }).click();
@@ -43,6 +43,7 @@ test("applicant submits; underwriter sees the flags, changes a debt, saves and o
   await expect(page.getByTestId("observations")).toContainText("DTI is 53.6%, above the 45% limit");
   const audit = page.locator("section", { has: page.getByRole("heading", { name: "Audit trail" }) });
   await expect(audit.getByRole("row")).toHaveCount(3);
+  await expect(audit).toContainText("#2");
   await expect(audit).toContainText("Applicant");
   await expect(audit).toContainText("Underwriter");
 });

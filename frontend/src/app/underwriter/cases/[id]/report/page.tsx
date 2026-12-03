@@ -211,9 +211,10 @@ export default function ReportPage() {
           )}
 
           <Block title="Audit trail">
-            <Table head={["Saved", "By", "Qualifying / month", "DTI", "Flags"]}>
-              {history.map((h) => (
+            <Table head={["No.", "Saved", "By", "Qualifying / month", "DTI", "Flags"]}>
+              {history.map((h, i) => (
                 <tr key={h.id}>
+                  <td className="figures py-2 pr-3">#{history.length - i}</td>
                   <td className="py-2 pr-3">{dateTime(h.createdAt)}</td>
                   <td className="py-2 pr-3">{h.author === "APPLICANT" ? "Applicant" : "Underwriter"}</td>
                   <td className="figures py-2 pr-3 text-right">{figure(h.qualifyingMonthlyIncome)}</td>

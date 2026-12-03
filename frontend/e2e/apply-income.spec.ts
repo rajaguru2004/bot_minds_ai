@@ -8,6 +8,8 @@ test("each income source prints its formula and the total updates as you type", 
 
   await row(1).getByLabel("Amount (₹)").fill("60000");
   await expect(tape.getByTestId("qualifying-total")).toContainText("60,000.00");
+  await row(1).getByLabel("Amount (₹)").blur();
+  await expect(row(1).getByLabel("Amount (₹)")).toHaveValue("60,000"); // Indian grouping once you leave the field
 
   await page.getByRole("button", { name: "Add income source" }).click();
   await row(2).getByLabel("Type").selectOption("OVERTIME");

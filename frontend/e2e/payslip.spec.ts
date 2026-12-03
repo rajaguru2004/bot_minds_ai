@@ -17,7 +17,7 @@ test("payslip values are read, shown for review, then fill the base salary", asy
   await expect(page.getByTestId("ytd-status")).toContainText("matches the expected 85,000 × 6");
 
   await review.getByRole("button", { name: "Use these values" }).click();
-  await expect(page.getByLabel("Amount (₹)").first()).toHaveValue("85000");
+  await expect(page.getByLabel("Amount (₹)").first()).toHaveValue("85,000");
   await expect(page.getByLabel("Full name")).toHaveValue("Priya Raman");
   await expect(page.getByText("payslip-match.pdf")).toBeVisible();
   await expect(page.getByTestId("qualifying-total")).toContainText("85,000.00");

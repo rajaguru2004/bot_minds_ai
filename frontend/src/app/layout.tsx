@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next } from "next/font/google";
 import { ReceiptText } from "lucide-react";
+import { NavLinks } from "@/components/NavLinks";
 import "./globals.css";
 
 const ui = Atkinson_Hyperlegible_Next({ variable: "--font-ui", subsets: ["latin", "latin-ext"] });
@@ -27,14 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <ReceiptText aria-hidden className="size-5" />
               Income Qualification
             </Link>
-            <div className="flex items-center gap-1 text-sm">
-              <Link href="/apply" className="rounded-md px-3 py-2 hover:bg-desk-raised">
-                Apply
-              </Link>
-              <Link href="/underwriter" className="rounded-md px-3 py-2 hover:bg-desk-raised">
-                Underwriter
-              </Link>
-            </div>
+            <NavLinks />
           </nav>
         </header>
         {children}
