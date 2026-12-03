@@ -1,0 +1,132 @@
+// Database schema for the Income Qualification Calculator.
+// One Applicant row = one loan application in this demo.
+// Inputs are stored exactly as entered; every save also writes a Report
+// snapshot (input + full result), which is the audit trail.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicationStatus {
+  SUBMITTED // the applicant sent it; waiting for an underwriter
+  REVIEWED // an underwriter has saved a review
+}
+
+enum IncomeType {
+  BASE
+  OVERTIME
+  BONUS
+  COMMISSION
+  RENTAL
+  OTHER
+}
+
+enum Frequency {
+  HOURLY
+  WEEKLY
+  BIWEEKLY // every two weeks (26 pays a year)
+  SEMIMONTHLY // twice a month (24 pays a year)
+  MONTHLY
+  ANNUAL
+}
+
+enum VariableIncomeType {
+  OVERTIME
+  BONUS
+  COMMISSION
+}
+
+enum Author {
+  APPLICANT
+  UNDERWRITER
+}
+
+model Applicant {
+  id             String            @id @default(uuid())
+  appNumber      Int               @unique @default(autoincrement()) // shown as APP-1001, APP-1002, ...
+  name           String
+  occupation     String
+  location       String
+  employmentType String
+  status         ApplicationStatus @default(SUBMITTED)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  incomeItems    IncomeItem[]
+  variableIncome VariableIncome[]
+  debts          Debt[]
+  documents      Document[]
+  reports        Report[]
+}
+
+model IncomeItem {
+  id            String     @id @default(uuid())
+  applicantId   String
+  applicant     Applicant  @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  type          IncomeType
+  amount        Decimal    @db.Decimal(14, 2) // as entered, in rupees
+  frequency     Frequency
+  hoursPerWeek  Decimal?   @db.Decimal(6, 2) // only for HOURLY pay
+  monthlyAmount Decimal    @db.Decimal(14, 2) // calculated, rounded to the paisa for storage
+  formula       String // e.g. "5,000 × 52 ÷ 12"
+}
+
+model VariableIncome {
+  id           String             @id @default(uuid())
+  applicantId  String
+  applicant    Applicant          @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  type         VariableIncomeType
+  previousYear Decimal            @db.Decimal(14, 2) // total received in the earlier year
+  recentYear   Decimal            @db.Decimal(14, 2) // total received in the most recent year
+}
+
+model Debt {
+  id             String    @id @default(uuid())
+  applicantId    String
+  applicant      Applicant @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  label          String // e.g. "Car loan EMI"
+  monthlyPayment Decimal   @db.Decimal(14, 2)
+}
+
+// Payslip reading result. The uploaded file itself is never stored.
+model Document {
+  id           String    @id @default(uuid())
+  applicantId  String
+  applicant    Applicant @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  fileName     String
+  extracted    Json // fields read from the payslip, as confirmed by the user
+  verification Json // YTD cross-check result
+  createdAt    DateTime  @default(now())
+}
+
+// Audit trail: one row per save, never updated.
+model Report {
+  id          String    @id @default(uuid())
+  applicantId String
+  applicant   Applicant @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  author      Author
+  input       Json // the exact values that were saved
+  result      Json // every formula, total and flag the engine produced
+  createdAt   DateTime  @default(now())
+}
+
+// Salary percentiles per occupation and location, computed by the seed
+// script from a cited open dataset (see README).
+model SalaryBenchmark {
+  id         String @id @default(uuid())
+  occupation String
+  location   String // a city, or "All India"
+  p10        Int // annual ₹, 10th percentile
+  median     Int // annual ₹
+  p90        Int // annual ₹, 90th percentile
+  sampleSize Int
+  source     String
+  year       Int
+
+  @@unique([occupation, location])
+}

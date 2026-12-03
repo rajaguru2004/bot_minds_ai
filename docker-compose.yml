@@ -1,0 +1,16 @@
+# PostgreSQL for the Income Qualification Calculator.
+# Host port 5433 so it never clashes with another Postgres already on 5432.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: iqc
+      POSTGRES_PASSWORD: iqc
+      POSTGRES_DB: iqc
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
