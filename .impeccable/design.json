@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T16:45:00+05:30",
+  "title": "Design System: Income Qualification Calculator",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Carbon Ink", "canonical": "#1d1d1b" },
+      "ribbon": { "role": "secondary", "displayName": "Red Ribbon", "canonical": "#b3261e" },
+      "ok": { "role": "secondary", "displayName": "Ledger Green", "canonical": "#1d6b40" },
+      "desk": { "role": "neutral", "displayName": "Desk Grey", "canonical": "#e3e6e9" },
+      "paper": { "role": "neutral", "displayName": "Thermal Paper", "canonical": "#fbfaf6" }
+    },
+    "typographyMeta": {
+      "figures": { "displayName": "Figures", "purpose": "Tape lines, money columns, serials and dates; tabular, slashed zero." },
+      "figures-total": { "displayName": "Starred total", "purpose": "Qualifying monthly income only; always the largest figure." }
+    },
+    "shadows": [
+      { "name": "paper-on-desk", "value": "drop-shadow(0 1px 1px rgb(29 29 27 / .06)) drop-shadow(0 10px 22px rgb(29 29 27 / .1))", "purpose": "Tape and report resting on the desk (CSS filter, survives the tear-edge mask)." },
+      { "name": "active-section", "value": "0 1px 2px rgb(29 29 27 / .05), 0 8px 20px rgb(29 29 27 / .07)", "purpose": "Form section under focus." }
+    ],
+    "motion": [
+      { "name": "paper-feed", "value": "160ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "A new tape line feeds in; disabled under prefers-reduced-motion." },
+      { "name": "state", "value": "150ms ease-out", "purpose": "Hover and border colour changes." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tape",
+      "kind": "custom",
+      "refersTo": "tape",
+      "description": "Results column: each income line prints with its working and operator; starred total.",
+      "html": "<div class=\"ds-tape\"><p class=\"ds-cap\">Overtime · weekly</p><p class=\"ds-line\"><span>5,000 × 52 ÷ 12</span><b>21,666.67 +</b></p><p class=\"ds-total\">91,666.67 *</p></div>",
+      "css": ".ds-tape{background:#fbfaf6;color:#1d1d1b;padding:24px 20px;font-family:'Atkinson Hyperlegible Next',system-ui;--t:12px;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--t) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--t) 51% repeat-x}.ds-cap{font-size:12px;color:#47463f;margin:0}.ds-line{display:flex;justify-content:space-between;font-family:'Atkinson Hyperlegible Mono',monospace;font-variant-numeric:tabular-nums;margin:0}.ds-line span{font-size:12px;color:#626159}.ds-line b{font-weight:400}.ds-total{font:700 30px 'Atkinson Hyperlegible Mono',monospace;text-align:right;border-top:1px dashed #626159;margin-top:12px;padding-top:8px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Submit application, Save review, Download PDF.",
+      "html": "<button class=\"ds-btn\">Submit application</button>",
+      "css": ".ds-btn{background:#1d1d1b;color:#fbfaf6;border:0;border-radius:6px;min-height:40px;padding:8px 16px;font-weight:600}.ds-btn:hover{background:#3a3a36}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "White well on the desk; ink focus outline; red border plus message on error.",
+      "html": "<input class=\"ds-field\" value=\"85,000\">",
+      "css": ".ds-field{background:#fff;border:1px solid #c5cbd1;border-radius:6px;min-height:40px;padding:8px 10px;color:#1d1d1b;font-family:'Atkinson Hyperlegible Mono',monospace}.ds-field:focus{outline:2px solid #1d1d1b;outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calculator Tape",
+    "overview": "The working is the interface: a printing calculator's paper roll prints every conversion, average and ratio beside the form and tears off as the underwriter's report. Inputs live on a cool grey desk; results live on warm paper; a red second ribbon appears only when something needs attention.",
+    "keyCharacteristics": [
+      "Paper = results, desk = input",
+      "Every figure on paper shows its formula",
+      "Red only for flags, declines and over-limit values",
+      "Tabular mono for figures; workhorse sans for everything else",
+      "State carried by mark form as well as colour"
+    ],
+    "rules": [
+      { "name": "The Red Ribbon Rule", "body": "Red never decorates and never marks an action.", "section": "colors" },
+      { "name": "The Paper Is Results Rule", "body": "Only computed or extracted output sits on paper.", "section": "colors" },
+      { "name": "The Fixed Ramp Rule", "body": "Qualifying income is always the largest figure.", "section": "typography" },
+      { "name": "The Figures-Only Mono Rule", "body": "Mono only for figures, formulas, serials and tape dates.", "section": "typography" }
+    ],
+    "dos": [
+      "Do print the formula beside every computed figure",
+      "Do right-align tabular money to the paisa",
+      "Do pair every state colour with a mark",
+      "Do give every case and snapshot a serial"
+    ],
+    "donts": [
+      "Don't use Red Ribbon for actions or decoration",
+      "Don't put inputs on paper or results on the bare desk",
+      "Don't add gradients, glass, side stripes, offset shadows or kickers",
+      "Don't animate anything but the paper feed"
+    ]
+  }
+}
