@@ -1,7 +1,12 @@
 import type { CaseInput } from '../schemas';
 import { qualify } from './qualify';
 
-const applicant = { name: 'Priya Raman', occupation: 'Software Engineer', location: 'Chennai', employmentType: 'SALARIED' };
+const applicant = {
+  name: 'Priya Raman',
+  occupation: 'Software Engineer',
+  location: 'Chennai',
+  employmentType: 'SALARIED',
+};
 const base: CaseInput = { applicant, incomeItems: [], variableIncome: [], debts: [], document: null };
 
 describe('qualify: the whole case', () => {
@@ -18,7 +23,11 @@ describe('qualify: the whole case', () => {
       [],
     );
     expect(r.qualifyingMonthlyIncome).toBeCloseTo(91666.67, 2);
-    expect(r.incomeLines.map((l) => l.formula)).toEqual(['60,000 (already monthly)', '5,000 × 52 ÷ 12', '1,20,000 ÷ 12']);
+    expect(r.incomeLines.map((l) => l.formula)).toEqual([
+      '60,000 (already monthly)',
+      '5,000 × 52 ÷ 12',
+      '1,20,000 ÷ 12',
+    ]);
   });
 
   it('two-year history replaces the current amount of the same type and flags a decline', () => {
@@ -59,7 +68,11 @@ describe('qualify: the whole case', () => {
 
   it('a clean case is ready for review', () => {
     const r = qualify(
-      { ...base, incomeItems: [{ type: 'BASE', amount: 100000, frequency: 'MONTHLY' }], debts: [{ label: 'Car loan', monthlyPayment: 25000 }] },
+      {
+        ...base,
+        incomeItems: [{ type: 'BASE', amount: 100000, frequency: 'MONTHLY' }],
+        debts: [{ label: 'Car loan', monthlyPayment: 25000 }],
+      },
       [],
     );
     expect(r.dti.dti).toBe(25);

@@ -11,9 +11,10 @@
 import { n } from './format';
 import type { IncomeItemInput } from '../schemas';
 
-export function toMonthly(
-  item: Pick<IncomeItemInput, 'amount' | 'frequency' | 'hoursPerWeek'>,
-): { monthly: number; formula: string } {
+export function toMonthly(item: Pick<IncomeItemInput, 'amount' | 'frequency' | 'hoursPerWeek'>): {
+  monthly: number;
+  formula: string;
+} {
   const a = item.amount;
 
   switch (item.frequency) {

@@ -154,13 +154,28 @@ export function qualify(input: CaseInput, benchmarkRows: BenchmarkRow[]): Qualif
       const where = `${row.occupation} in ${row.location}`;
       const base = `Annual base pay ${rupees(annualBase)}`;
       if (benchmark.belowP10) {
-        flags.push({ code: 'BELOW_P10', severity: 'warning', module: 'benchmark', message: `${base} is below the 10th percentile (${rupees(row.p10)}) for ${where}.` });
+        flags.push({
+          code: 'BELOW_P10',
+          severity: 'warning',
+          module: 'benchmark',
+          message: `${base} is below the 10th percentile (${rupees(row.p10)}) for ${where}.`,
+        });
       }
       if (benchmark.aboveP90) {
-        flags.push({ code: 'ABOVE_P90', severity: 'warning', module: 'benchmark', message: `${base} is above the 90th percentile (${rupees(row.p90)}) for ${where}.` });
+        flags.push({
+          code: 'ABOVE_P90',
+          severity: 'warning',
+          module: 'benchmark',
+          message: `${base} is above the 90th percentile (${rupees(row.p90)}) for ${where}.`,
+        });
       }
       if (benchmark.aboveTwiceMedian) {
-        flags.push({ code: 'ABOVE_2X_MEDIAN', severity: 'warning', module: 'benchmark', message: `${base} is more than 2 × the median (${rupees(row.median)}) for ${where}.` });
+        flags.push({
+          code: 'ABOVE_2X_MEDIAN',
+          severity: 'warning',
+          module: 'benchmark',
+          message: `${base} is more than 2 × the median (${rupees(row.median)}) for ${where}.`,
+        });
       }
       if (!benchmark.belowP10 && !benchmark.aboveP90 && !benchmark.aboveTwiceMedian) {
         passed.push(`Base pay is within the 10th–90th percentile range for ${where}.`);
@@ -185,7 +200,9 @@ export function qualify(input: CaseInput, benchmarkRows: BenchmarkRow[]): Qualif
   // 7. Overall status: a screening summary, never a loan decision.
   const warnings = flags.filter((f) => f.severity === 'warning').length;
   const status =
-    warnings === 0 ? 'Ready for underwriter review' : `${warnings} ${warnings === 1 ? 'item needs' : 'items need'} attention`;
+    warnings === 0
+      ? 'Ready for underwriter review'
+      : `${warnings} ${warnings === 1 ? 'item needs' : 'items need'} attention`;
 
   return {
     incomeLines,

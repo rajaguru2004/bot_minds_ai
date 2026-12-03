@@ -41,7 +41,16 @@ describe('DTI', () => {
 });
 
 describe('salary benchmark', () => {
-  const row: BenchmarkRow = { occupation: 'Software Engineer', location: 'Chennai', p10: 300000, median: 600000, p90: 1200000, sampleSize: 50, source: 'test', year: 2022 };
+  const row: BenchmarkRow = {
+    occupation: 'Software Engineer',
+    location: 'Chennai',
+    p10: 300000,
+    median: 600000,
+    p90: 1200000,
+    sampleSize: 50,
+    source: 'test',
+    year: 2022,
+  };
   const national: BenchmarkRow = { ...row, location: 'All India', p10: 350000 };
 
   it('percentile interpolates between values', () => {
@@ -68,6 +77,9 @@ describe('salary benchmark', () => {
   });
 
   it('no data for the occupation means no benchmark, with a note', () => {
-    expect(pickBenchmark([row], 'Chef', 'Chennai')).toEqual({ row: null, note: 'No salary data for Chef; benchmark skipped.' });
+    expect(pickBenchmark([row], 'Chef', 'Chennai')).toEqual({
+      row: null,
+      note: 'No salary data for Chef; benchmark skipped.',
+    });
   });
 });

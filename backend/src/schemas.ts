@@ -27,8 +27,7 @@ export type VariableType = (typeof VARIABLE_TYPES)[number];
 const money = (label: string) =>
   z.number({ error: `${label} is required` }).positive(`${label} must be greater than 0`);
 
-const yearTotal = (label: string) =>
-  z.number({ error: `${label} is required` }).min(0, `${label} cannot be negative`);
+const yearTotal = (label: string) => z.number({ error: `${label} is required` }).min(0, `${label} cannot be negative`);
 
 export const ApplicantSchema = z.object({
   name: z.string({ error: 'Name is required' }).trim().min(1, 'Name is required'),

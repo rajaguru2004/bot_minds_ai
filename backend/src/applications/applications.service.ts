@@ -134,7 +134,13 @@ export class ApplicationsService {
       debts: { create: value.debts },
       documents:
         value.document && result.document
-          ? { create: { fileName: value.document.fileName, extracted: json(value.document), verification: json(result.document.verification) } }
+          ? {
+              create: {
+                fileName: value.document.fileName,
+                extracted: json(value.document),
+                verification: json(result.document.verification),
+              },
+            }
           : undefined,
       reports: { create: { author, input: json(value), result: json(result) } },
     };

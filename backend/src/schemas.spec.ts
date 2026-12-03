@@ -1,11 +1,19 @@
 import { validateCase } from './schemas';
 
-const applicant = { name: 'Priya Raman', occupation: 'Software Engineer', location: 'Chennai', employmentType: 'SALARIED' };
+const applicant = {
+  name: 'Priya Raman',
+  occupation: 'Software Engineer',
+  location: 'Chennai',
+  employmentType: 'SALARIED',
+};
 const paths = (raw: unknown) => validateCase(raw).errors.map((e) => `${e.path}: ${e.message}`);
 
 describe('validateCase: backend input validation', () => {
   it('accepts a valid monthly salary', () => {
-    const { errors, value } = validateCase({ applicant, incomeItems: [{ type: 'BASE', amount: 60000, frequency: 'MONTHLY' }] });
+    const { errors, value } = validateCase({
+      applicant,
+      incomeItems: [{ type: 'BASE', amount: 60000, frequency: 'MONTHLY' }],
+    });
     expect(errors).toEqual([]);
     expect(value.incomeItems).toHaveLength(1);
   });
